@@ -19,7 +19,8 @@ def format_df_to_transit(df2):
     df2['Buyer'] = 'HAY'
     df2['paid'] = df2['Total Cost'].apply(lambda x: f'-{x}')
     df2['Sale date'] = df2['Sale date'].apply(lambda x: pd.to_datetime(x).date())
-    return df2[['Year','Make','Model','Exterior color','Interior color','Trim','Odometer','Vin','emp','emp1','emp2','emp3','emp4','emp5','Vehicle location','Buyer','emp6','Sale date','Total Cost','paid','com','Grade','Seller name']]
+    df2['Payment Method'] = 'ACH'
+    return df2[['Year','Make','Model','Exterior color','Interior color','Trim','Odometer','Vin','emp','emp1','emp2','emp3','emp4','emp5','Vehicle location','Buyer','emp6','Sale date','Total Cost','paid','com','Grade','Payment Method','Seller name']]
 
 
 # Streamlit app
